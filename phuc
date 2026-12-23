@@ -1,0 +1,67 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    int menu, loaiXe, soGio;
+    double donGia = 0, tongTien = 0;
+
+    cout << "===== MENU TINH PHI GUI XE =====\n";
+    cout << "1. Tinh phi\n";
+    cout << "0. Thoat\n";
+    cout << "Nhap lua chon: ";
+    cin >> menu;
+
+    switch (menu) {
+        case 1:
+            cout << "Chon loai xe:\n";
+            cout << "1. Xe may (5000 dong/gio)\n";
+            cout << "2. O to (15000 dong/gio)\n";
+            cout << "Nhap loai xe: ";
+            cin >> loaiXe;
+
+            switch (loaiXe) {
+                case 1:
+                    donGia = 5000;
+                    break;
+                case 2:
+                    donGia = 15000;
+                    break;
+                default:
+                    cout << "Loai xe khong hop le!\n";
+                    return 0;
+            }
+
+            cout << "Nhap so gio gui (1-24): ";
+            cin >> soGio;
+
+            if (soGio >= 1 && soGio <= 24) {
+                tongTien = soGio * donGia;
+
+                if (soGio >= 8) {
+                    tongTien = tongTien * 0.9;
+                    cout << "Duoc giam 10%.\n";
+                } else {
+                    cout << "Khong duoc giam gia.\n";
+                }
+
+                cout << fixed << setprecision(0);
+                cout << "Tong phi gui xe: "
+                     << tongTien << " dong\n";
+            } else {
+                cout << "So gio khong hop le!\n";
+            }
+            break;
+
+        case 0:
+            cout << "Cam on ban da su dung chuong trinh!\n";
+            cout << "Tam biet!\n";
+            break;
+
+        default:
+            cout << "Lua chon menu khong hop le!\n";
+            break;
+    }
+
+    return 0;
+}
